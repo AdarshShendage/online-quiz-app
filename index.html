@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Quiz Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Landing Page -->
+<div class="quiz-card" id="landing-page">
+  <h1>📝 Online Quiz</h1>
+  <p>Test your knowledge with interactive quizzes!</p>
+  <button class="btn" onclick="showRegister()">Register</button>
+  <button class="btn" onclick="showLogin()">Login</button>
+</div>
+
+<!-- Registration Page -->
+<div class="quiz-card" id="register-box" style="display:none;">
+  <h2>Register 📝</h2>
+  <input type="text" id="regName" placeholder="Full Name" required>
+  <input type="date" id="regDob" required>
+  <select id="regGender">
+    <option value="">Select Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+    <option>Other</option>
+  </select>
+  <input type="text" id="regState" placeholder="State">
+  <input type="tel" id="regPhone" placeholder="Phone Number">
+  <input type="email" id="regEmail" placeholder="Email" required>
+  <input type="password" id="regPass" placeholder="Password" required>
+  <button class="btn" onclick="registerUser()">Register</button>
+  <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+</div>
+
+<!-- Login Page -->
+<div class="quiz-card" id="login-box" style="display:none;">
+  <h2>Login 🔑</h2>
+  <input type="email" id="loginEmail" placeholder="Email">
+  <input type="password" id="loginPass" placeholder="Password">
+  <button class="btn" onclick="loginUser()">Login</button>
+  <p>Don’t have an account? <a href="#" onclick="showRegister()">Register</a></p>
+</div>
+
+<!-- Quiz Dashboard -->
+<div class="quiz-card" id="settings-box" style="display:none;">
+  <h1>Quiz Dashboard 🏆</h1>
+  <label>Timer per Question:</label>
+  <select id="timeSetting">
+    <option value="10">10s</option>
+    <option value="15" selected>15s</option>
+    <option value="30">30s</option>
+    <option value="60">60s</option>
+  </select>
+  <button class="btn" onclick="startQuiz()">Start Quiz 🎯</button>
+</div>
+
+<!-- Quiz Page -->
+<div class="quiz-card" id="quiz-box" style="display:none;">
+  <h2 id="question">Question</h2>
+  <div id="timer-bar-container">
+    <div id="timer-bar"></div>
+  </div>
+  <p id="timer">⏳</p>
+  <div id="options"></div>
+  <div id="progress-container">
+    <div id="progress-bar"></div>
+  </div>
+  <p id="score-display">Score: 0</p>
+  <button class="btn" onclick="nextQuestion()">Next ➡️</button>
+</div>
+
+<!-- Result Page -->
+<div class="quiz-card" id="result-box" style="display:none;"></div>
+
+<!-- Certificate Page -->
+<div class="quiz-card" id="certificate-box" style="display:none;">
+  <div id="certificate-content" class="certificate">
+    <img src="logo.png" alt="Logo" class="cert-logo">
+    <h2>Certificate of Completion</h2>
+    <p>This certificate is proudly presented to</p>
+    <h1 id="cert-name"></h1>
+    <p>for successfully passing the Online Quiz with excellent performance.</p>
+    <div class="signature">
+      <img src="signature.png" alt="Signature" class="sign-img">
+      <p>Course Instructor</p>
+    </div>
+  </div>
+  <button class="btn" onclick="downloadCertificate()">⬇ Download Certificate</button>
+  <button class="btn" onclick="window.location.reload()">Restart Quiz</button>
+</div>
+
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</body>
+</html>
